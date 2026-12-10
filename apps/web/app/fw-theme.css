@@ -1,0 +1,49 @@
+/* FinWise AI theme colors.
+   Imported by app/(app)/layout.tsx and app/(auth)/layout.tsx.
+   (Keep globals.css as it is. You can delete the old --fw-* :root block from it.) */
+
+:root {
+  /* fixed brand colors (the sidebar always uses these) */
+  --fw-primary: #295255;
+  --fw-deep: #162623;
+  --fw-mist: #f0f5f7;
+  --fw-sage: #577877;
+
+  /* theme colors (these change in dark mode) */
+  --fw-bg: var(--fw-mist);
+  --fw-surface: #ffffff;
+  --fw-soft: rgba(41, 82, 85, 0.08);
+  --fw-ink: var(--fw-deep);
+  --fw-muted: var(--fw-sage);
+  --fw-accent: var(--fw-primary);
+  --fw-on-accent: var(--fw-mist);
+  --fw-line: rgba(41, 82, 85, 0.14);
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --fw-bg: var(--fw-deep);
+  --fw-surface: color-mix(in srgb, var(--fw-deep) 86%, var(--fw-sage));
+  --fw-soft: rgba(240, 245, 247, 0.08);
+  --fw-ink: var(--fw-mist);
+  --fw-muted: #93b5b3;
+  --fw-accent: #8fc0bd;
+  --fw-on-accent: var(--fw-deep);
+  --fw-line: rgba(240, 245, 247, 0.13);
+  color-scheme: dark;
+}
+
+/* Before JavaScript sets data-theme, follow the device setting (no light flash for dark-mode users). */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --fw-bg: var(--fw-deep);
+    --fw-surface: color-mix(in srgb, var(--fw-deep) 86%, var(--fw-sage));
+    --fw-soft: rgba(240, 245, 247, 0.08);
+    --fw-ink: var(--fw-mist);
+    --fw-muted: #93b5b3;
+    --fw-accent: #8fc0bd;
+    --fw-on-accent: var(--fw-deep);
+    --fw-line: rgba(240, 245, 247, 0.13);
+    color-scheme: dark;
+  }
+}
